@@ -22,7 +22,7 @@ const AuthenticationsController = {
             return res.status(400).send({error: "Some or all parameters missing"})            
         }
         //a kui on siis otsime kasutajat
-        const user = await db.users.findOne({ //user tabelit hetkel pole veel
+        const user = await db.users.findOne({ 
             where: {
                 EmailAddress: EmailAddress
             }
@@ -33,6 +33,15 @@ const AuthenticationsController = {
                 error: "Some or all parameters missing"
             })            
         }
+        const passwordMatches = await Utilities.letMeIn(Password, user.PasswordHASH)
+
+        //karju ka vale parooli korral
+        if (!passwordMatches) {
+            return res.status(401).send({
+                error: "Some or all parameters missing"
+            })            
+        }
+
         //otsi saladus
         const secret = process.env.JWT_SECRET
         //kui pole, server karjub
