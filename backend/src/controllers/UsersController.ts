@@ -38,15 +38,41 @@ const UsersController = {
     },
     // kõikide kasutajate mõningase info meetod
     async getall(req: express.Request, res: express.Response) {
-        const users = await db.users.findAll();
-        return res.status(200).send(
-            users.map(
-                ({id, UserName, UserStatus, EmailAddress}) => 
-                    {return {id, UserName, UserStatus, EmailAddress}}
+        //kas userid on puudu
+        if (!res.locals.userId) {
+            console.log("no id")
+            return res.status(403).send({error:"Access Denied"})
+        }
+        //kas user on leitav
+        const handler = await db.users.findByPk(res.locals.userId)
+        if (!handler) {
+            console.log("no handler")
+            return res.status(403).send({error:"Access Denied"})
+        }
+        //kui on admin
+        if(handler?.UserStatus === "admin"){
+            const users = await db.users.findAll();
+            return res.status(200).send(
+                users.map(
+                    ({id, UserName, UserStatus, EmailAddress}) => 
+                        {return {id, UserName, UserStatus, EmailAddress}}
+                )
             )
-        )
+            console.log("is admin")
+        }
+        else //kui on tavakasutaja
+        {
+            console.log("is account")
+            const users = [handler]
+            return res.status(200).send(
+                users.map(
+                    ({id, UserName, UserStatus, EmailAddress}) => 
+                        {return {id, UserName, UserStatus, EmailAddress}}
+                ))
+        }
+        
     }
-    
+
 
 }
 
