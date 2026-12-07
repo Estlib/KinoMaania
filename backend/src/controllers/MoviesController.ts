@@ -10,7 +10,7 @@ const MoviesController = {
             return res.status(403).send({error: "Access Denied"})
         }
         const handler = await db.users.findByPk(res.locals.userId)
-        if (handler?.UserStatus !== "Admind") {
+        if (handler?.UserStatus !== "admin") {
             return res.status(403).send({error: "Access Denied, missing credentials"})            
         }
 
