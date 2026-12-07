@@ -44,6 +44,16 @@ const MoviesController = {
         .send({"OK":"OK"})
         .status(201);
 
+    },
+    async getall(req: express.Request, res: express.Response) {
+        const movies = await db.movies.findAll();
+        return res.status(200).send(
+            movies.map(
+                ({id, MovieName, IsLikedBy, ImageURL}) => 
+                    {return{id, MovieName, IsLikedBy, ImageURL}}
+            )
+        )
+
     }
 }
 
