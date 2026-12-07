@@ -2,6 +2,7 @@ import * as express from "express"
 import {db} from "../db.ts"
 import Utilities from "./Utilities.ts"
 import {v7 as uuidv7} from "uuid"
+import { Movie } from "../models/Movie.ts"
 
 const MoviesController = {
     async create(req: express.Request, res: express.Response) {
@@ -53,7 +54,22 @@ const MoviesController = {
                     {return{id, MovieName, IsLikedBy, ImageURL}}
             )
         )
-
+    },
+    async getById(req: express.Request, res: express.Response) {
+        const movie = await MoviesController.getMovie(req, res)
+        if (!movie) {
+            return
+        }
+        return res.status(200).send(movie)
+    },
+    async getMovie(req: express.Request, res: express.Response) {
+        let movieID: string = req.params.id as string
+        const movie = await db.movies.findByPk(movieID)
+        if (!movie) {
+            res.status(404).send({error:`Movie with this ID is not found. ${movieID}`})
+            return null
+        }
+        return movie
     }
 }
 
