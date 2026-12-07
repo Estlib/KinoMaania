@@ -6,8 +6,8 @@ import jwtAuth from "../controllers/middleware/jwtAuth.ts"
 const router = express.Router();
 
 router.post("/", (req, res, next) => {next()}, jwtAuth, checkRequestBody, MoviesController.create)
-router.get("/", (req, res, next) => {next()}, checkRequestBody, MoviesController.getall)
-router.get("/:id",(req, res, next) => {next()}, checkRequestBody, MoviesController.getById)
+router.get("/", (req, res, next) => {next()}, MoviesController.getall)
+router.get("/:id",(req, res, next) => {next()}, MoviesController.getById)
 //modifybyid
 //deletebyid
 
