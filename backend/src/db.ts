@@ -1,4 +1,4 @@
-import { Sequelize, DataTypes} from "sequelize"
+import { Sequelize, DataTypes, ConnectionTimedOutError} from "sequelize"
 
 //modelpaths
 import UserModel from "./models/User.ts"
@@ -10,7 +10,10 @@ const sequelize = new Sequelize(
     {
         host: process.env.DB_HOSTNAME!,
         dialect: "mariadb",
-        logging: console.log
+        logging: console.log,
+        dialectOptions: {
+            connectTimeout: 60000
+        }
     }
 )
 
