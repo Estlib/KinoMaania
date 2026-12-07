@@ -1,0 +1,50 @@
+import * as express from "express"
+import {db} from "../db.ts"
+import Utilities from "./Utilities.ts"
+import {v7 as uuidv7} from "uuid"
+
+const MoviesController = {
+    async create(req: express.Request, res: express.Response) {
+        //must be admin
+        if(!res.locals.userId) {
+            return res.status(403).send({error: "Access Denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId)
+        if (handler?.UserStatus !== "Admind") {
+            return res.status(403).send({error: "Access Denied, missing credentials"})            
+        }
+
+        //check content
+        const requiredFields = ["MovieName", "MovieDescription", "ReleaseDate", "MovieGenresID"]
+        const missingFields = requiredFields.filter(field => !req.body[field])
+        
+        if (missingFields.length > 0) {
+            return res.status(400).send({
+                error:"Missing parameters, please review data",
+                missing: missingFields
+            })
+        }
+
+        const newMovie = {
+            id: uuidv7(),
+            MovieName: req.body.MovieName,
+            MovieDescription: req.body.MovieDescription,
+            ReleaseDate: req.body.ReleaseDate,
+            MovieGenresID: req.body.MovieGenresID,
+            ImageURL: req.body.ImageURL,
+            IsLikedBy: 0,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+        }
+
+        const createdMovie = await db.movies.create(newMovie)
+
+        return res
+        .location(`${Utilities.getBaseURL(req)}/movies/${createdMovie.id}`)
+        .send({"OK":"OK"})
+        .status(201);
+
+    }
+}
+
+export default MoviesController
