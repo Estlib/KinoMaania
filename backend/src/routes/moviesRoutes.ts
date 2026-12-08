@@ -8,7 +8,7 @@ const router = express.Router();
 router.post("/", (req, res, next) => {next()}, jwtAuth, checkRequestBody, MoviesController.create)
 router.get("/", (req, res, next) => {next()}, MoviesController.getall)
 router.get("/:id",(req, res, next) => {next()}, MoviesController.getById)
-//modifybyid
+router.put("/:id", (req, res, next) => {next()}, jwtAuth, checkRequestBody, MoviesController.modifyById)
 //deletebyid
 
 export default router
