@@ -17,4 +17,5 @@ npm run dev
 ```
 
 # ERD
-<img width="1201" height="768" alt="image" src="https://github.com/user-attachments/assets/dbcc4f92-2c44-4b22-a541-15b6a0c70a98" />
+<img width="1265" height="841" alt="image" src="https://github.com/user-attachments/assets/2ab73485-89ac-4890-85a9-8c17ccb0ef49" />
+
