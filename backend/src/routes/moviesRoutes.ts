@@ -9,6 +9,6 @@ router.post("/", (req, res, next) => {next()}, jwtAuth, checkRequestBody, Movies
 router.get("/", (req, res, next) => {next()}, MoviesController.getall)
 router.get("/:id",(req, res, next) => {next()}, MoviesController.getById)
 router.put("/:id", (req, res, next) => {next()}, jwtAuth, checkRequestBody, MoviesController.modifyById)
-//deletebyid
+router.delete("/:id", (req, res, next) => {next()}, jwtAuth, MoviesController.deleteById)
 
 export default router

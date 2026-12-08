@@ -110,6 +110,26 @@ const MoviesController = {
         .send(modifiedMovie)
 
     },
+    async deleteById(req: express.Request, res: express.Response) {
+        //must be admin
+        if(!res.locals.userId) {
+            return res.status(403).send({error: "Access Denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId)
+        if (handler?.UserStatus !== "admin") {
+            return res.status(403).send({error: "Access Denied, missing credentials"})            
+        }
+        if (!req.params.id) {
+            return res.status(400).send({error:"No id provided."})
+        }
+
+        const movieToBeDeleted = await MoviesController.getMovie(req, res)
+        if (!movieToBeDeleted) {
+            return;
+        }
+        await movieToBeDeleted.destroy();
+        return res.status(204).send({error:"No content"})
+    },
     async getMovie(req: express.Request, res: express.Response) {
         let movieID: string = req.params.id as string
         const movie = await db.movies.findByPk(movieID)
