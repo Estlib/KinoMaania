@@ -14,10 +14,8 @@ export interface UserRegister {
     EmailAddress: string
     UserStatus: string | null
     Password: string
-    PasswordConfirmed: string | null
+    PasswordConfirmation: string | null
     SignupDate: Date
     UserCollectionID: string | null
     ReviewListID: string | null
-    
-
 }
