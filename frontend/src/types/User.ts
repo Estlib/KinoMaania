@@ -9,10 +9,15 @@ export interface User extends UserSummary {
     UserCollectionID: string | null
     ReviewListID: string | null
 }
-export interface USerRegister {
+export interface UserRegister {
     UserName: string
     EmailAddress: string
     UserStatus: string | null
-    SignupDate: 
+    Password: string
+    PasswordConfirmed: string | null
+    SignupDate: Date
+    UserCollectionID: string | null
+    ReviewListID: string | null
+    
 
 }
