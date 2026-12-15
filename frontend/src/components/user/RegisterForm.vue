@@ -24,7 +24,7 @@ function emptyUser(): UserRegister {
         UserCollectionID: null,
         ReviewListID: null,
         Password: "",
-        PasswordConfirmed: ""
+        PasswordConfirmation: ""
 
     }
 }

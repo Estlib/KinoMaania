@@ -17,7 +17,7 @@ const handleLogin = async () => {
     try {
         saving.value = true
         const user = await authenticationsServices.login(email.value, password.value)
-        const redirectPath = (route.query.redirect as string) || "/users"
+        const redirectPath = (route.query.redirect as string) || "/"
         setUser(user)
         router.push(redirectPath)
     } catch (err) {
@@ -38,13 +38,13 @@ const handleLogin = async () => {
     <section>
         <h2>Log in</h2>
         <p class="?" >Input your info to access the platform</p>
-        <form @submit.prevent=""handleLogin>
+        <form @submit.prevent="handleLogin">
             <div class="group" style="width: 400px">
                 <label for="EmailAddress">Email Address:</label><br/>
                 <input id="EmailAddress" type="text" v-model="email" required/><br/><br/>
             </div>
             <div class="group" style="width: 400px">
-                <label for="Password">Email Address:</label><br/>
+                <label for="Password">Password:</label><br/>
                 <input id="Password" type="text" v-model="password" required/><br/><br/>
             </div>
 
