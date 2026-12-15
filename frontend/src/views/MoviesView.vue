@@ -28,7 +28,7 @@
         <!-- add button here to add movie, displkay only to admin -->
          <p>
             <MoviesList 
-            :key"listVersion" 
+            :key="listVersion" 
             
             />
 
