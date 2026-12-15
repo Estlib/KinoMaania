@@ -65,7 +65,6 @@ async function register() {
             </div>
             </div>
             <div class="window-body has-space">
-            <p>
                 <h2>Input your personal and very very pricate data:</h2><br/><br/>
                 <form @submit.prevent="register">
                     <div class="group" style="width: 400px">
@@ -87,7 +86,6 @@ async function register() {
                     required/><br/><br/></div>
                     <button type="submit" :disabled="saving">{{ saving ? "Registering user, please hold":"Register" }}</button><br/><br/>
                 </form>
-            </p>
             </div>
         </div>
         </div>
