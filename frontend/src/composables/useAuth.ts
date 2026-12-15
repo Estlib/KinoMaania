@@ -11,20 +11,20 @@ export function useAuth() {
     const setUser = (userData: UserSummary | null): void => {
         user.value = userData
     }
-    // const logout = async(): Promise<void> => {
-    //     try {
-    //         await fetch(API_URL + "/authentication/logout", {
-    //             method: "DELETE",
-    //             credentials: "include"
-    //         })
-    //     }finally{
-    //         user.value = null
-    //         await router.push("/login")
-    //     }
-    // }
+    const logout = async(): Promise<void> => {
+        try {
+            await fetch(API_URL + "/authentication/logout", {
+                method: "DELETE",
+                credentials: "include"
+            })
+        }finally{
+            user.value = null
+            await router.push("/")
+        }
+    }
     return {
         user: readonly(user),
         setUser,
-        // logout
+        logout
     }
 }
